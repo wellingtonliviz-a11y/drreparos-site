@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-label="Dr. Reparos">
+  <title>Dr. Reparos</title>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800">
+    <text x="4" y="68" font-size="74" fill="#ffffff" letter-spacing="-2">Dr.</text>
+    <text x="2" y="140" font-size="66" fill="#ff7a00" letter-spacing="-1.5">Reparos</text>
+  </g>
+  <!-- telhado com chaminé -->
+  <path d="M150 62 L212 14 L274 62" fill="none" stroke="#ff7a00" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M250 22 V40" stroke="#ff7a00" stroke-width="12" stroke-linecap="square"/>
+  <!-- chave de boca -->
+  <g transform="translate(213 72) rotate(-45) scale(0.82)" fill="#ffffff">
+    <path d="M-15 -26 a19 19 0 1 0 30 0 v12 h-9 v-12 h-12 v12 h-9 z"/>
+    <rect x="-7" y="6" width="14" height="40" rx="5"/>
+  </g>
+</svg>
