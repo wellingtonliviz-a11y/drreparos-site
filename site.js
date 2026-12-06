@@ -63,3 +63,41 @@
     galeria.appendChild(a);
   });
 })();
+
+/* Acessos do site (relatório no ERP da Dr. Reparos, em "Acessos do site").
+   Não guarda nome, IP nem cookie: só um código aleatório da visita (30 min), a página,
+   o domínio de onde a pessoa veio e o tipo de aparelho. Robôs e o próprio dono não contam. */
+(function () {
+  var API = "https://dr-reparos-erp-production.up.railway.app/api/site/visita";
+  try {
+    if (location.search.indexOf("nao_contar=1") !== -1) localStorage.setItem("dr_nao_contar", "1");
+    if (localStorage.getItem("dr_nao_contar")) return;
+  } catch (e) {}
+  if (navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
+  if (!/drreparos\.livizsoftware\.com\.br$/.test(location.hostname)) return;   // prévias e testes não contam
+
+  function codigoVisita() {
+    var agora = Date.now(), salvo = null;
+    try { salvo = JSON.parse(localStorage.getItem("dr_visita") || "null"); } catch (e) {}
+    if (!salvo || !salvo.c || agora - salvo.t > 30 * 60 * 1000) {
+      salvo = {c: Math.random().toString(36).slice(2, 12) + agora.toString(36)};
+    }
+    salvo.t = agora;
+    try { localStorage.setItem("dr_visita", JSON.stringify(salvo)); } catch (e) {}
+    return salvo.c;
+  }
+
+  function enviar(evento) {
+    var dados = JSON.stringify({v: codigoVisita(), p: location.pathname, e: evento,
+                                r: evento === "pagina" ? document.referrer.split("?")[0] : ""});
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(API, new Blob([dados], {type: "text/plain"}))) return;
+    } catch (e) {}
+    try { fetch(API, {method: "POST", body: dados, mode: "no-cors", keepalive: true, headers: {"Content-Type": "text/plain"}}); } catch (e) {}
+  }
+
+  enviar("pagina");
+  document.querySelectorAll(".js-zap").forEach(function (a) {
+    a.addEventListener("click", function () { enviar("whatsapp"); });
+  });
+})();
